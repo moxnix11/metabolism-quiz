@@ -118,13 +118,14 @@
     background:transparent;
     border:1px solid var(--line);
     color:var(--muted);
-    font-size:13px;
-    line-height:1;
     display:flex; align-items:center; justify-content:center;
     cursor:pointer;
-    font-family:inherit;
     padding:0;
     transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .logo-close-btn svg{
+    width:14px; height:14px;
+    display:block;
   }
   .logo-close-btn:hover{
     border-color:var(--ink);
@@ -438,7 +439,12 @@
 
 <div class="modal-backdrop" id="logoBackdrop">
   <div class="logo-modal">
-    <button class="logo-close-btn" onclick="closeLogoPopup()" aria-label="닫기">✕</button>
+    <button class="logo-close-btn" onclick="closeLogoPopup()" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+        <line x1="5" y1="5" x2="19" y2="19"></line>
+        <line x1="19" y1="5" x2="5" y2="19"></line>
+      </svg>
+    </button>
     <div class="logo-big"><img src="logo.png" alt="B급 민재샘 로고"></div>
     <div class="name">B급 민재샘</div>
     <a class="insta-btn" href="https://www.instagram.com/mjkim56272/" target="_blank" rel="noopener noreferrer">
