@@ -67,8 +67,11 @@
     justify-content:center;
     width:76px;
     height:76px;
+    padding:0;
     border-radius:50%;
     border:2px solid var(--muted);
+    background:transparent;
+    cursor:pointer;
     transition:transform 0.2s ease, border-color 0.2s ease;
   }
   .logo-link img{
@@ -84,6 +87,85 @@
   .logo-link:focus-visible{
     outline:2px solid var(--ink);
     outline-offset:3px;
+  }
+
+  .modal-backdrop{
+    position:fixed; inset:0;
+    background:rgba(10,11,14,0.82);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:80;
+  }
+  .modal-backdrop.show{
+    display:flex;
+  }
+  .logo-modal{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:28px 24px;
+    max-width:280px;
+    width:100%;
+    text-align:center;
+  }
+  .logo-close-btn{
+    position:absolute; top:12px; right:12px;
+    width:28px; height:28px;
+    border-radius:50%;
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-size:13px;
+    line-height:1;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    font-family:inherit;
+    padding:0;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .logo-close-btn:hover{
+    border-color:var(--ink);
+    color:var(--ink);
+  }
+  .logo-big{
+    width:88px; height:88px;
+    border-radius:50%;
+    border:2px solid var(--muted);
+    padding:5px;
+    box-sizing:border-box;
+    margin:4px auto 16px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .logo-big img{
+    width:100%; height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    display:block;
+  }
+  .logo-modal .name{
+    font-size:1.05rem;
+    font-weight:700;
+    color:var(--ink);
+    margin-bottom:22px;
+  }
+  .insta-btn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    background:var(--ink);
+    color:var(--bg);
+    font-weight:700;
+    font-size:0.88rem;
+    text-decoration:none;
+    padding:13px;
+    border-radius:10px;
+    width:100%;
+    box-sizing:border-box;
+  }
+  .insta-btn svg{
+    width:18px; height:18px;
+    flex-shrink:0;
   }
   h1{
     flex:1;
@@ -280,9 +362,9 @@
     <p class="eyebrow">사고훈련 시리즈</p>
     <div class="header-row">
       <h1>세포와 물질대사</h1>
-      <a class="logo-link" href="https://www.instagram.com/mjkim56272/" target="_blank" rel="noopener noreferrer">
-        <img src="logo.png" width="58" height="58" alt="B급 민재샘 인스타그램">
-      </a>
+      <button class="logo-link" onclick="openLogoPopup()" aria-label="B급 민재샘 소개">
+        <img src="logo.png" width="58" height="58" alt="">
+      </button>
     </div>
     <p class="lede">세포를 이루는 물질부터<br>에너지를 얻고 변환하는 과정까지,<br>여섯 단원을 순서대로 따라가며<br>사고훈련을 시작하세요.</p>
   </header>
@@ -353,6 +435,27 @@
     각 단원의 학습 기록(정답률·통계)은 단원 파일마다 따로 저장돼요. 진행 상황을 이어가려면 매번 같은 기기·브라우저로 접속해 주세요.
   </footer>
 </div>
+
+<div class="modal-backdrop" id="logoBackdrop">
+  <div class="logo-modal">
+    <button class="logo-close-btn" onclick="closeLogoPopup()" aria-label="닫기">✕</button>
+    <div class="logo-big"><img src="logo.png" alt="B급 민재샘 로고"></div>
+    <div class="name">B급 민재샘</div>
+    <a class="insta-btn" href="https://www.instagram.com/mjkim56272/" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0A0B0E" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+      인스타그램 방문하기
+    </a>
+  </div>
+</div>
+
+<script>
+function openLogoPopup(){
+  document.getElementById('logoBackdrop').classList.add('show');
+}
+function closeLogoPopup(){
+  document.getElementById('logoBackdrop').classList.remove('show');
+}
+</script>
 <script>
 (function(){
   var STORAGE_KEY = 'installDismissed_Uindex';
